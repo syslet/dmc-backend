@@ -1,0 +1,29 @@
+[
+  {
+    "codigo": "CONSUMO",
+    "nombre": "Crédito de consumo",
+    "tea": "18.00",
+    "monto_min": "500.00",
+    "monto_max": "30000.00",
+    "plazo_min": 6,
+    "plazo_max": 36
+  },
+  {
+    "codigo": "VEHICULAR",
+    "nombre": "Crédito vehicular",
+    "tea": "12.50",
+    "monto_min": "5000.00",
+    "monto_max": "80000.00",
+    "plazo_min": 12,
+    "plazo_max": 60
+  },
+  {
+    "codigo": "MICROEMPRESA",
+    "nombre": "Crédito microempresa",
+    "tea": "24.00",
+    "monto_min": "1000.00",
+    "monto_max": "50000.00",
+    "plazo_min": 6,
+    "plazo_max": 24
+  }
+]

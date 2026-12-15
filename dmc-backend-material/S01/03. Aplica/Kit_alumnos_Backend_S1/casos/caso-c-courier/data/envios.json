@@ -1,0 +1,75 @@
+[
+  {
+    "codigo": "RE-104233",
+    "origen": "Lima",
+    "destino": "Cusco",
+    "destinatario": {
+      "nombre": "Lucía Mamani Quispe",
+      "documento": "45678912"
+    },
+    "eventos": [
+      {
+        "fecha_hora": "2026-12-12T07:40:00",
+        "estado": "EN_RUTA",
+        "lugar": "Arequipa"
+      },
+      {
+        "fecha_hora": "2026-12-10T09:15:00",
+        "estado": "REGISTRADO",
+        "lugar": "Lima"
+      },
+      {
+        "fecha_hora": "2026-12-13T08:05:00",
+        "estado": "EN_REPARTO",
+        "lugar": "Cusco"
+      },
+      {
+        "fecha_hora": "2026-12-10T21:30:00",
+        "estado": "EN_RUTA",
+        "lugar": "Lima"
+      }
+    ]
+  },
+  {
+    "codigo": "RE-104250",
+    "origen": "Lima",
+    "destino": "Trujillo",
+    "destinatario": {
+      "nombre": "Jorge Salazar Ríos",
+      "documento": "70123456"
+    },
+    "eventos": [
+      {
+        "fecha_hora": "2026-12-11T16:20:00",
+        "estado": "ENTREGADO",
+        "lugar": "Trujillo"
+      },
+      {
+        "fecha_hora": "2026-12-11T08:00:00",
+        "estado": "EN_REPARTO",
+        "lugar": "Trujillo"
+      },
+      {
+        "fecha_hora": "2026-12-10T10:00:00",
+        "estado": "REGISTRADO",
+        "lugar": "Lima"
+      }
+    ]
+  },
+  {
+    "codigo": "RE-104261",
+    "origen": "Arequipa",
+    "destino": "Lima",
+    "destinatario": {
+      "nombre": "Ana Torres Vega",
+      "documento": "20601234567"
+    },
+    "eventos": [
+      {
+        "fecha_hora": "2026-12-12T11:00:00",
+        "estado": "REGISTRADO",
+        "lugar": "Arequipa"
+      }
+    ]
+  }
+]
