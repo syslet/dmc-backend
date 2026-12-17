@@ -1,0 +1,20 @@
+[
+  {
+    "codigo": "MED-001",
+    "nombre": "Dra. Rosa Huamán",
+    "especialidad": "cardiología",
+    "activo": true
+  },
+  {
+    "codigo": "MED-002",
+    "nombre": "Dr. Luis Paredes",
+    "especialidad": "pediatría",
+    "activo": true
+  },
+  {
+    "codigo": "MED-003",
+    "nombre": "Dra. Carmen Flores",
+    "especialidad": "dermatología",
+    "activo": true
+  }
+]

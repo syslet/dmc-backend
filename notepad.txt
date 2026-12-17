@@ -1,0 +1,108 @@
+Ajustes para COPILOT
+
+Escribe el AGENTS.md para que tenga 40 líneas o menos. Debe incluir:
+1) los comandos de specs/01-convenciones.md tal como están escritos,
+2) la regla de capas como innegociable,
+3) cómo trabajamos: plan primero, un test por criterio con su ID en el docstring, si un test
+   falla se corrige el código y no el test,
+4) una sección "Nunca": editar specs/ o data/, hacer git push, leer .env.
+Enlaza @specs/01-convenciones.md en vez de copiar su contenido.
+
+---------
+
+Configura el harness de este proyecto:
+1) .github/settings.json con permisos. allow: "uv run python -m pytest", "uv run python -m ruff",
+   "uv sync", "git status", "git diff", "git log". ask: "git commit", "uv add".
+   deny: "git push", leer .env y .env.*, editar specs/** y data/**.
+2) Un hook PostToolUse para Edit|Write que ejecute: uv run python .github/hooks/post_edit.py
+   El script, en
+    Python, lee el JSON de stdin, y si el archivo editado es .py corre
+   "python -m ruff format" y "python -m ruff check --fix" sobre él. Si quedan errores, los
+   imprime en stderr y sale con código 2.
+3) Una skill en .github/skills/verificar/SKILL.md que corra los tests, ruff check y
+   ruff format --check, y responda con una tabla de 3 filas (paso, OK o FALLA, detalle).
+No modifiques el código de la aplicación.
+
+
+Lee @specs/02-historias-sesion1.md y planifica la HU-02 respetando el AGENTS.md: archivos por capa y un test por criterio CA-02.1 a CA-02.6 con su ID en el docstring. El precio se serializa como string con 2 decimales desde el dominio. No escribas código hasta que apruebe.
+
+Crea un subagente en .github/agents/revisor.md o ruta equivalente para Copilot de solo lectura (herramientas Read, Grep y Glob) que revise una historia contra specs/01-convenciones.md: un test por criterio, dependencias entre capas, contrato JSON y casos borde. Debe responder con una tabla (severidad, archivo:línea, hallazgo, sugerencia) y un veredicto: APROBADO, APROBADO CON OBSERVACIONES o RECHAZADO.
+
+Corrige los hallazgos de severidad ALTA del revisor sin editar los tests de los criterios.
+Al terminar corre /verificar.
+
+----------
+
+Desde la raíz del proyecto, ejecuta en PowerShell:
+
+uv run uvicorn app.main:app --reload
+
+La API estará disponible en http://127.0.0.1:8000 y la documentación en http://127.0.0.1:8000/docs.
+
+----------
+
+PROYECTO BACKEND
+
+dmc-backend-factoring
+
+Vision con 3 dolores y entidades con formato
+2 historias con reglas numeradas y criterios Gherkin con valores concretos
+Al menos una regla con cálculo o validación
+AGENTS.md, harness y salud en verde, con etiqueta s1-avamce
+
+Pregunas para el cha: ¿cuál es la regla más dificil de su caso?
+
+--------------
+
+uv sync ; uv run python -m pytest -q
+
+git add specs data ; git commit -m "chore: specs y datos de la sesión 2"
+
+
+Crea la skill .github/skills/hu-a-tests/SKILL.md. Su descripción: convierte los criterios Gherkin de una historia en tests de pytest, uno por criterio, antes de escribir el código; se usa con /hu-a-tests seguido del ID de la historia. El cuerpo recibe el ID en $ARGUMENTS y pide:
+1) buscar la historia en specs/ y listar sus criterios CA-xx.y (si no la encuentra, preguntar);
+2) un test por criterio, llamado test_ca_xx_y_<resumen>, con docstring que empiece con el ID, usando el fixture cliente y los valores exactos del criterio; parametrize si el criterio trae varios ejemplos; una segunda consulta si el criterio dice que algo "no cambia";
+3) no escribir código de la aplicación;
+4) correr los tests y confirmar que fallan por la razón correcta (404 o 405), no por un error de sintaxis o de import;
+5) responder con una tabla: criterio, test, estado. Si un criterio es ambiguo, decirlo.
+
+
+Actualiza el AGENTS.md sin pasar de 40 líneas:
+1) enlaza también specs/03-historias-sesion2.md;
+2) en "Cómo trabajamos": para cada HU, primero /hu-a-tests HU-xx (tests en rojo), luego plan en modo plan y después código; los tests de criterios no se editan para que pasen;
+3) termina cada tarea con /verificar.
+No cambies nada más.
+
+/hu-a-tests HU-03
+/hu-a-tests HU-04
+
+git add tests ; git commit -m "test: HU-03 y HU-04 desde sus criterios (en rojo)"
+
+
+Planifica la HU-03 y la HU-04 de @specs/03-historias-sesion2.md para que pasen los tests que ya escribimos, sin modificarlos. Respeta el AGENTS.md: modelos y errores de dominio en
+app/domain, un StockRepository como Protocol con su versión en memoria que lee data/almacenes.json y data/stock_seed.json, un StockService con las reglas y routers que solo traducen errores (404, 409 y 422). Las reservas cambian datos: propón cómo aislar el estado entre tests con app.dependency_overrides en tests/conftest.py. Muestra los archivos por capa y espera mi aprobación.
+
+Ejecuta el plan aprobado. Al terminar corre la suite completa y ruff, y muéstrame git diff --stat HEAD -- tests/test_stock.py tests/test_reservas.py (debe salir vacío).
+
+<Prompt_6>
+Agrega StockRepositorySQLite con sqlite3 de la librería estándar, detrás del mismo Protocol:
+crea las tablas si no existen en var/pedidos.db y, si están vacías, las llena desde los JSON.
+La variable de entorno PEDIDOS_ALMACENAMIENTO (memoria por defecto, o sqlite) decide cuál se
+usa, solo en app/api/dependencias.py. Escribe tests de contrato en tests/contrato/test_stock_repository.py parametrizados para las dos versiones, y uno que pruebe que en SQLite una reserva sigue ahí al abrir de nuevo la base. var/ va al .gitignore. El servicio no debe cambiar. Muestra el plan y espera mi aprobación.
+
+
+---
+$env:PEDIDOS_ALMACENAMIENTO = "sqlite"
+uv run uvicorn app.main:app --reload
+
+<Promtp_7>
+Usa el subagente revisor sobre la HU-03 y la HU-04. Luego corre /verificar, muéstrame
+
+git diff --stat y propón un mensaje de commit en español con el formato de las convenciones.
+
+
+
+>>> feat: añadir reservas de stock y persistencia SQLite
+
+
+<< Sala #6>>
